@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#657b68">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Faith Fitness Focus">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Faith. Fitness. Focus.</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Faith. Fitness. Focus.</div>
+    <div class="today-date" id="todayDate"></div>
+  </header>
+
+  <main id="app">
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="week">Week</button>
+      <button class="tab" data-tab="faith">Faith</button>
+      <button class="tab" data-tab="health">Health</button>
+      <button class="tab" data-tab="review">Review</button>
+    </nav>
+
+    <section class="panel active" id="today">
+      <div class="intro"><p class="eyebrow">A little progress, every day</p><h1>Today</h1><p id="fullDate" class="muted"></p></div>
+      <div class="card">
+        <div class="section-head"><h2>Daily habits</h2><button class="text-btn" id="addHabitBtn">＋ Add</button></div>
+        <div id="habitList" class="stack"></div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h2>Today's tasks</h2><button class="text-btn" id="addTaskBtn">＋ Add</button></div>
+        <div id="taskList" class="stack"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="week">
+      <div class="intro"><p class="eyebrow">Make room for what matters</p><h1>Your week</h1></div>
+      <div id="weekList" class="stack"></div>
+    </section>
+
+    <section class="panel" id="faith">
+      <div class="intro"><p class="eyebrow">Grow in faith</p><h1>Faith</h1></div>
+      <div class="card">
+        <div class="section-head"><h2>Study notes</h2><button class="text-btn" id="addNoteBtn">＋ Add note</button></div>
+        <div id="notesList" class="stack"></div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h2>Prayer journal</h2><button class="text-btn" id="addPrayerBtn">＋ Add prayer</button></div>
+        <div id="prayerList" class="stack"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="health">
+      <div class="intro"><p class="eyebrow">Care for the whole you</p><h1>Health</h1></div>
+      <div class="card">
+        <div class="section-head"><h2>Water today</h2><span id="waterCount" class="pill">0 glasses</span></div>
+        <div class="water-row"><button id="waterMinus" class="round">−</button><div class="water-glasses" id="waterVisual">○ ○ ○ ○ ○ ○ ○ ○</div><button id="waterPlus" class="round">＋</button></div>
+        <p class="muted small">Your daily water count is saved on this device.</p>
+      </div>
+      <div class="card">
+        <div class="section-head"><h2>Health log</h2><button class="text-btn" id="addHealthBtn">＋ Log entry</button></div>
+        <div id="healthList" class="stack"></div>
+      </div>
+      <p class="notice">Apple Health connection is not available in this browser-based version. You can enter wellness information manually.</p>
+    </section>
+
+    <section class="panel" id="review">
+      <div class="intro"><p class="eyebrow">Pause, notice, reset</p><h1>Weekly review</h1></div>
+      <div class="card stats" id="reviewStats"></div>
+      <div class="card">
+        <h2>Reflection</h2>
+        <label for="reflection">What went well? What would you like to improve next week?</label>
+        <textarea id="reflection" rows="5" placeholder="Write your thoughts here…"></textarea>
+        <button class="primary" id="saveReflection">Save reflection</button>
+        <p class="muted small" id="reflectionSaved" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Small steps. Steady growth. <span id="storageStatus">Saved on this device</span></footer>
+  <dialog id="editor">
+    <form method="dialog" id="editorForm">
+      <div class="dialog-head"><h2 id="editorTitle">Add item</h2><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <div id="editorFields"></div>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="editorSave" value="save">Save</button></div>
+    </form>
+  </dialog>
+  <dialog id="rescheduleDialog">
+    <form method="dialog">
+      <h2>What would you like to do?</h2>
+      <p id="reschedulePrompt" class="muted"></p>
+      <div class="dialog-actions vertical">
+        <button class="primary" id="moveTomorrow" value="tomorrow">Move to tomorrow</button>
+        <button class="secondary" id="chooseDate" value="choose">Choose another date</button>
+        <button class="secondary" value="cancel">Leave on original day</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
